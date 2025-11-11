@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="ELYS1UM Complete Test Suite" verbose="1" parallel="tests">
+
+    <!-- ✅ Listener for reports/screenshots/logging -->
+    <listeners>
+        <listener class-name="com.elys1um.utils.TestListener"/>
+    </listeners>
+
+    <!-- 🧩 Chrome - Full Functional Tests -->
+    <test name="Chrome Functional Tests">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.elys1um.tests.SignupTest"/>
+            <class name="com.elys1um.tests.LoginTest"/>
+            <class name="com.elys1um.tests.ShopTest"/>
+            <class name="com.elys1um.tests.CartTest"/>
+            <class name="com.elys1um.tests.CheckoutTest"/>
+        </classes>
+    </test>
+
+    <!-- 🧩 Brave - Signup Page Only -->
+    <test name="Brave Signup Test">
+        <parameter name="browser" value="brave"/>
+        <classes>
+            <class name="com.elys1um.tests.SignupTest"/>
+        </classes>
+    </test>
+
+    <!-- 🧩 Firefox - Signup Page Only -->
+    <test name="Firefox Signup Test">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.elys1um.tests.SignupTest"/>
+        </classes>
+    </test>
+
+    <!-- ⚡ Performance Suite (Runs Parallelly) -->
+    <test name="Performance and Load Tests" parallel="methods" thread-count="5">
+        <classes>
+            <class name="com.elys1um.tests.PerformanceTest"/>
+        </classes>
+    </test>
+
+</suite>
